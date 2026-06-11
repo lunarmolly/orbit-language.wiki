@@ -4,270 +4,587 @@
 
 ## Core Language Concepts
 
-This page defines the fundamental concepts shared by all ORBIT diagram types.
+This page describes the concepts shared by all ORBIT diagram types.
 
-While each diagram type provides its own grammar, all ORBIT documents follow the same conceptual structure.
-
----
-
-### Document
-
-An ORBIT document is a text file that describes a single model.
-
-A document belongs to exactly one diagram type and serves as the source of truth for the model it contains.
+While each diagram type may define its own grammar, all ORBIT documents follow the same foundational structure and rules.
 
 ---
 
-### Diagram Type Declaration
+## Document Structure
 
-Every ORBIT document must declare its diagram type.
+An ORBIT document consists of:
+
+1. Optional global documentation
+2. Diagram type declaration
+3. Model definitions
+
+Example:
+
+```orbit
+"""
+Customer management database.
+
+Stores users, orders and payments.
+"""
+diagram database;
+
+table users {
+    column id int;
+}
+```
+
+---
+
+## Global Documentation
+
+A global documentation block describes the entire model.
+
+Unlike comments, documentation is part of the model and may be used by renderers, documentation generators, exporters, and other tools.
+
+A global documentation block must appear immediately before the diagram type declaration.
+
+No empty lines are allowed between the documentation block and the diagram type declaration.
+
+Example:
+
+```orbit
+"""
+Customer management database.
+"""
+diagram database;
+```
+
+---
+
+## Diagram Type Declaration
+
+Every ORBIT document must declare exactly one diagram type.
 
 The diagram type determines:
 
-* Which grammar is used
-* Which elements are available
-* Which relationships are supported
-* Which validation rules apply
+* Domain grammar
+* Available elements
+* Available relationships
+* Validation rules
 
-A document cannot belong to multiple diagram types simultaneously.
+Example:
 
----
+```orbit
+diagram database;
+```
 
-### Element
+Abstract form:
 
-An element is a fundamental building block of a model.
-
-The exact element types depend on the selected diagram type.
-
-Examples include:
-
-* Tables
-* Classes
-* Tasks
-* Milestones
-* Processes
-* Stakeholders
+```orbit
+diagram <diagram-type>;
+```
 
 ---
 
-### Relationship
+## Elements
 
-A relationship connects two or more elements within a model.
+Elements are the primary building blocks of a model.
 
-The available relationship types depend on the selected diagram grammar.
+Examples:
 
-Examples include:
+* Table
+* Class
+* Task
+* Milestone
+* Process
+* Stakeholder
+
+The exact element types are defined by each diagram grammar.
+
+Abstract form:
+
+```orbit
+<element-type> <identifier> {
+    ...
+}
+```
+
+Example:
+
+```orbit
+table users {
+    column id int;
+}
+```
+
+---
+
+## Element Documentation
+
+Elements and attributes may contain documentation blocks.
+
+Documentation blocks are part of the model and may be used by renderers and external tools.
+
+A documentation block must appear immediately before the element or attribute it describes.
+
+No empty lines are allowed between the documentation block and the target declaration.
+
+Example:
+
+```orbit
+"""
+System users.
+"""
+table users {
+
+    """
+    Unique identifier.
+    """
+    column id int;
+
+}
+```
+
+---
+
+## Attributes
+
+Attributes define properties of an element.
+
+Examples:
+
+* Columns
+* Fields
+* Parameters
+* Metadata
+* Configuration values
+
+Abstract form:
+
+```orbit
+<attribute-type> <identifier> <value>;
+```
+
+Example:
+
+```orbit
+column email string;
+```
+
+---
+
+## Relationships
+
+Relationships define connections between elements.
+
+Examples:
 
 * References
-* Dependencies
 * Associations
-* Transitions
+* Dependencies
 * Flows
+* Transitions
+
+Relationship syntax is defined by each diagram grammar.
+
+Relationships may represent:
+
+* One-to-one
+* One-to-many
+* Many-to-one
+* Many-to-many
+
+or other domain-specific connection types.
+
+Abstract form:
+
+```orbit
+<relationship-definition>;
+```
+
+Example:
+
+```orbit
+ref orders.user_id -> users.id;
+```
 
 ---
 
-### Attribute
+## Comments
 
-An attribute stores information about an element or relationship.
+Comments are ignored by the model.
 
-Attributes provide additional domain-specific details and metadata.
+Comments do not participate in validation, rendering, documentation generation, or exports.
 
----
+Example:
 
-### Identifier
-
-An identifier uniquely names an element within its scope.
-
-Identifiers allow elements to be referenced by relationships and other constructs.
-
-Identifier rules are defined by individual diagram specifications.
+```orbit
+// Temporary migration table
+```
 
 ---
 
-### Documentation
+## Identifiers
 
-ORBIT supports documentation as a first-class part of a model.
+Identifiers uniquely name model elements.
 
-Documentation may be included in generated representations and is considered part of the model definition.
+Identifiers should be descriptive and follow a consistent naming convention within a model.
 
-#### Global Documentation
+Example:
 
-Global documentation describes the entire model.
-
-It must appear immediately after the diagram type declaration.
-
-Only one global documentation block may exist in a document.
-
-#### Element Documentation
-
-Element documentation describes an element or attribute.
-
-It must appear immediately after the element or attribute it describes.
-
-Documentation blocks are associated with the nearest preceding element or attribute.
-
-Empty lines are not allowed between an element and its documentation block.
+```orbit
+users
+customer_orders
+payment_history
+```
 
 ---
 
-### Comments
+## Statements
 
-Comments are intended for authors and tooling.
+Simple statements must terminate with a semicolon.
 
-Comments are not part of the model definition.
+Example:
 
-Comments:
+```orbit
+diagram database;
 
-* Do not participate in validation
-* Do not appear in generated representations
-* Do not affect model semantics
+column id int;
+
+ref orders.user_id -> users.id;
+```
 
 ---
 
-### Validation Scope
+## Abstract Example
 
-A document is considered valid when:
+```orbit
+"""
+Model description.
+"""
+diagram <diagram-type>;
 
-* Its syntax is valid
-* Its grammar rules are satisfied
-* Required information is present
-* Relationships are valid
-* Constraints are satisfied
+"""
+Element description.
+"""
+<element-type> <identifier> {
 
-Invalid documents must not produce model representations.
+    """
+    Attribute description.
+    """
+    <attribute-type> <identifier> <value>;
+
+}
+
+<relationship-definition>;
+```
+
+---
+
+## Concrete Example
+
+```orbit
+"""
+Customer management database.
+"""
+diagram database;
+
+"""
+System users.
+"""
+table users {
+
+    """
+    Unique identifier.
+    """
+    column id int;
+
+    """
+    User email address.
+    """
+    column email string;
+
+}
+
+ref orders.user_id -> users.id;
+```
 
 # Русский
 
 ## Базовые концепции языка
 
-На этой странице определены фундаментальные концепции, общие для всех типов диаграмм ORBIT.
+На этой странице описаны концепции, общие для всех типов диаграмм ORBIT.
 
-Несмотря на то, что каждый тип диаграммы использует собственную грамматику, все документы ORBIT подчиняются единой концептуальной структуре.
-
----
-
-### Document
-
-Документ ORBIT представляет собой текстовый файл, описывающий одну модель.
-
-Документ относится ровно к одному типу диаграммы и является источником истины для содержащейся в нём модели.
+Каждая грамматика может определять собственные конструкции, однако все документы ORBIT подчиняются единому набору базовых правил.
 
 ---
 
-### Diagram Type Declaration
+## Структура документа
 
-Каждый документ ORBIT обязан объявлять свой тип диаграммы.
+Документ ORBIT состоит из:
+
+1. Необязательной глобальной документации
+2. Объявления типа диаграммы
+3. Определений модели
+
+Пример:
+
+```orbit
+"""
+Customer management database.
+
+Stores users, orders and payments.
+"""
+diagram database;
+
+table users {
+    column id int;
+}
+```
+
+---
+
+## Глобальная документация
+
+Глобальный блок документации описывает модель целиком.
+
+В отличие от комментариев, документация является частью модели и может использоваться рендерерами, генераторами документации, экспортерами и другими инструментами.
+
+Глобальный блок документации должен располагаться непосредственно перед объявлением типа диаграммы.
+
+Между блоком документации и объявлением типа диаграммы не допускаются пустые строки.
+
+Пример:
+
+```orbit
+"""
+Customer management database.
+"""
+diagram database;
+```
+
+---
+
+## Объявление типа диаграммы
+
+Каждый документ ORBIT обязан объявлять ровно один тип диаграммы.
 
 Тип диаграммы определяет:
 
 * Используемую грамматику
 * Доступные элементы
-* Поддерживаемые связи
+* Доступные связи
 * Правила валидации
 
-Один документ не может одновременно принадлежать нескольким типам диаграмм.
+Пример:
+
+```orbit
+diagram database;
+```
+
+Абстрактная форма:
+
+```orbit
+diagram <diagram-type>;
+```
 
 ---
 
-### Element
+## Элементы
 
-Элемент является базовым строительным блоком модели.
-
-Конкретный набор элементов зависит от выбранного типа диаграммы.
+Элементы являются основными строительными блоками модели.
 
 Примеры:
 
-* Таблицы
-* Классы
-* Задачи
-* Вехи
-* Процессы
-* Заинтересованные стороны
+* Таблица
+* Класс
+* Задача
+* Веха
+* Процесс
+* Заинтересованная сторона
+
+Конкретные типы элементов определяются грамматикой диаграммы.
+
+Абстрактная форма:
+
+```orbit
+<element-type> <identifier> {
+    ...
+}
+```
 
 ---
 
-### Relationship
+## Документация элементов
 
-Связь соединяет два или более элемента модели.
+Элементы и атрибуты могут содержать блоки документации.
 
-Доступные виды связей определяются грамматикой выбранного типа диаграммы.
+Блоки документации являются частью модели и могут использоваться рендерерами и внешними инструментами.
+
+Блок документации должен располагаться непосредственно перед элементом или атрибутом, который он описывает.
+
+Между документацией и описываемой конструкцией не допускаются пустые строки.
+
+Пример:
+
+```orbit
+"""
+System users.
+"""
+table users {
+
+    """
+    Unique identifier.
+    """
+    column id int;
+
+}
+```
+
+---
+
+## Атрибуты
+
+Атрибуты определяют свойства элементов.
+
+Примеры:
+
+* Колонки
+* Поля
+* Параметры
+* Метаданные
+* Конфигурация
+
+Абстрактная форма:
+
+```orbit
+<attribute-type> <identifier> <value>;
+```
+
+---
+
+## Связи
+
+Связи определяют отношения между элементами модели.
 
 Примеры:
 
 * Ссылки
-* Зависимости
 * Ассоциации
-* Переходы
+* Зависимости
 * Потоки
+* Переходы
+
+Конкретный синтаксис связей определяется грамматикой соответствующего типа диаграммы.
+
+Связи могут представлять:
+
+* Один к одному
+* Один ко многим
+* Многие к одному
+* Многие ко многим
+
+либо другие виды отношений, характерные для конкретной предметной области.
+
+Абстрактная форма:
+
+```orbit
+<relationship-definition>;
+```
 
 ---
 
-### Attribute
+## Комментарии
 
-Атрибут хранит информацию об элементе или связи.
+Комментарии игнорируются моделью.
 
-Атрибуты используются для хранения дополнительных данных и метаданных предметной области.
+Комментарии не участвуют в валидации, рендеринге, генерации документации или экспорте.
 
----
+Пример:
 
-### Identifier
-
-Идентификатор представляет собой уникальное имя элемента в пределах его области видимости.
-
-Идентификаторы позволяют ссылаться на элементы из других конструкций модели.
-
-Правила именования определяются спецификацией конкретного типа диаграммы.
+```orbit
+// Temporary migration table
+```
 
 ---
 
-### Documentation
+## Идентификаторы
 
-ORBIT поддерживает документацию как полноценную часть модели.
+Идентификаторы используются для именования элементов модели.
 
-Документация может использоваться при построении представлений и считается частью определения модели.
+Имена должны быть понятными и использовать единый стиль в пределах проекта.
 
-#### Global Documentation
+Примеры:
 
-Глобальная документация описывает модель целиком.
-
-Она должна располагаться непосредственно после объявления типа диаграммы.
-
-В документе допускается только один блок глобальной документации.
-
-#### Element Documentation
-
-Документация элемента описывает элемент или атрибут.
-
-Она должна располагаться непосредственно после элемента или атрибута, к которому относится.
-
-Блок документации всегда относится к ближайшему предшествующему элементу или атрибуту.
-
-Между элементом и блоком документации не допускаются пустые строки.
+```orbit
+users
+customer_orders
+payment_history
+```
 
 ---
 
-### Comments
+## Инструкции
 
-Комментарии предназначены для авторов модели и инструментов разработки.
+Простые инструкции должны завершаться символом `;`.
 
-Комментарии не являются частью модели.
+Пример:
 
-Комментарии:
+```orbit
+diagram database;
 
-* Не участвуют в валидации
-* Не попадают в представления
-* Не влияют на смысл модели
+column id int;
+
+ref orders.user_id -> users.id;
+```
 
 ---
 
-### Validation Scope
+## Абстрактный пример
 
-Документ считается корректным, если:
+```orbit
+"""
+Model description.
+"""
+diagram <diagram-type>;
 
-* Его синтаксис корректен
-* Выполнены правила грамматики
-* Присутствует обязательная информация
-* Корректно определены связи
-* Выполнены все ограничения
+"""
+Element description.
+"""
+<element-type> <identifier> {
 
-Некорректные документы не должны использоваться для построения представлений.
+    """
+    Attribute description.
+    """
+    <attribute-type> <identifier> <value>;
+
+}
+
+<relationship-definition>;
+```
+
+---
+
+## Конкретный пример
+
+```orbit
+"""
+Customer management database.
+"""
+diagram database;
+
+"""
+System users.
+"""
+table users {
+
+    """
+    Unique identifier.
+    """
+    column id int;
+
+    """
+    User email address.
+    """
+    column email string;
+
+}
+
+ref orders.user_id -> users.id;
+```
+
