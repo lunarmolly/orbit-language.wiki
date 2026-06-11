@@ -25,6 +25,9 @@ The language is intended to support a wide range of diagram families, including 
 
 ORBIT focuses on describing meaning rather than appearance. Visual layout, positioning, styling, and rendering are implementation concerns and are intentionally separated from the model definition itself.
 
+See [Versioning](4.-Versioning) for the distinction between Wave,
+Specification Version, and Implementation Version.
+
 # Русский
 
 ## Введение
@@ -49,3 +52,6 @@ ORBIT разрабатывается как язык, который долже�
 Язык предназначен для поддержки широкого спектра типов диаграмм, включая программную архитектуру, базы данных, бизнес-процессы, управление проектами, продуктовую разработку, организационные структуры и аналитические модели.
 
 ORBIT сосредоточен на описании смысла модели, а не её внешнего вида. Компоновка, позиционирование, оформление и рендеринг относятся к задачам реализации и намеренно отделены от определения самой модели.
+
+См. [Версионирование](4.-Versioning), чтобы узнать о различиях между Волной,
+Версией спецификации и Версией реализации.
