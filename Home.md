@@ -2,120 +2,50 @@
 
 # English
 
-# ORBIT
+## Introduction
 
-**ORBIT Builds Interconnected Topologies**
+ORBIT (ORBIT Builds Interconnected Topologies) is a human- and AI-friendly declarative language for describing visual models.
 
-ORBIT is a human- and AI-friendly declarative language for describing structures, relationships, processes, timelines, and visual models.
+The goal of ORBIT is to provide a unified textual representation for structures, relationships, processes, timelines, plans, and other interconnected systems that can be automatically validated, transformed, and rendered into visual diagrams.
 
-The project aims to provide a unified ecosystem for describing and visualizing a wide variety of models through domain-specific grammars while maintaining a consistent language philosophy and user experience.
+Unlike traditional diagram editors, ORBIT treats diagrams as code. Instead of manually placing shapes and connections, users describe a model in a deterministic textual format and allow rendering tools to generate the visual representation automatically.
 
-## Goals
+ORBIT is designed to be:
 
-* Human- and AI-friendly syntax
-* Declarative model definitions
-* Deterministic and unambiguous grammar
-* Strong validation and diagnostics
-* Automatic layout and rendering
-* Extensible diagram ecosystem
-* Text-based and version-control-friendly format
+* Human-readable
+* AI-friendly
+* Declarative
+* Deterministic
+* Extensible
+* Tool-independent
 
-## Scope
+A single ORBIT document should represent the source of truth for a model regardless of how that model is visualized.
 
-ORBIT is designed to support multiple categories of visual models, including:
+The language is intended to support a wide range of diagram families, including software architecture, databases, business processes, project planning, product management, organizational structures, and analytical models.
 
-* Engineering and software architecture
-* Databases and data modeling
-* Business processes and workflows
-* Product planning and roadmaps
-* Project management
-* Organizational and analytical models
-
-## Documentation
-
-### Project
-
-* Introduction
-* Design Principles
-* Language Overview
-* Supported Diagram Types
-* Future Directions
-
-### Specification
-
-* Syntax
-* Grammar
-* Naming Rules
-* Validation Rules
-
-### Diagram Specifications
-
-Each supported diagram type will have its own specification page describing:
-
-* Purpose
-* Elements
-* Grammar
-* Examples
-* Validation rules
-* Rendering behavior
-
----
+ORBIT focuses on describing meaning rather than appearance. Visual layout, positioning, styling, and rendering are implementation concerns and are intentionally separated from the model definition itself.
 
 # Русский
 
-# ORBIT
+## Введение
 
-**ORBIT Builds Interconnected Topologies**
+ORBIT (ORBIT Builds Interconnected Topologies) — это декларативный язык, дружественный человеку и искусственному интеллекту, предназначенный для описания визуальных моделей.
 
-ORBIT — декларативный язык описания структур, связей, процессов, временных моделей и визуальных представлений, удобный как для человека, так и для искусственного интеллекта.
+Цель ORBIT — предоставить единое текстовое представление структур, связей, процессов, временных моделей, планов и других взаимосвязанных систем, которые могут автоматически проверяться, преобразовываться и визуализироваться.
 
-Цель проекта — создать единую экосистему для описания и визуализации различных типов моделей с помощью специализированных предметных грамматик при сохранении общей философии языка и единообразного пользовательского опыта.
+В отличие от традиционных графических редакторов диаграмм, ORBIT рассматривает диаграммы как код. Вместо ручного размещения фигур и связей пользователь описывает модель в детерминированном текстовом формате, а инструменты визуализации автоматически создают её графическое представление.
 
-## Цели
+ORBIT разрабатывается как язык, который должен быть:
 
-* Синтаксис, удобный для человека и ИИ
-* Декларативное описание моделей
-* Однозначная и детерминированная грамматика
-* Развитая система валидации и диагностики
-* Автоматическая компоновка и визуализация
-* Расширяемая экосистема диаграмм
-* Текстовый формат, удобный для систем контроля версий
+* Читаемым человеком
+* Дружественным для ИИ
+* Декларативным
+* Детерминированным
+* Расширяемым
+* Независимым от конкретных инструментов
 
-## Область применения
+Один документ ORBIT должен выступать в качестве единого источника истины для модели независимо от способа её визуализации.
 
-ORBIT предназначен для поддержки различных категорий визуальных моделей:
+Язык предназначен для поддержки широкого спектра типов диаграмм, включая программную архитектуру, базы данных, бизнес-процессы, управление проектами, продуктовую разработку, организационные структуры и аналитические модели.
 
-* Инженерия и программная архитектура
-* Базы данных и моделирование данных
-* Бизнес-процессы и рабочие процессы
-* Продуктовое планирование и дорожные карты
-* Управление проектами
-* Организационные и аналитические модели
-
-## Документация
-
-### О проекте
-
-* Введение
-* Принципы проектирования
-* Обзор языка
-* Поддерживаемые типы диаграмм
-* Будущие направления развития
-
-### Спецификация
-
-* Синтаксис
-* Грамматика
-* Правила именования
-* Правила валидации
-
-### Спецификации диаграмм
-
-Для каждого поддерживаемого типа диаграмм будет создана отдельная спецификация, содержащая:
-
-* Назначение
-* Элементы
-* Грамматику
-* Примеры
-* Правила валидации
-* Правила визуализации
+ORBIT сосредоточен на описании смысла модели, а не её внешнего вида. Компоновка, позиционирование, оформление и рендеринг относятся к задачам реализации и намеренно отделены от определения самой модели.
